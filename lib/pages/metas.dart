@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'dicas.dart';
 import '../api/metas_api.dart';
 import '../domain/meta.dart';
+import 'map_page.dart';
 
 class Metas extends StatefulWidget {
   @override
@@ -31,6 +32,14 @@ class _MetasState extends State<Metas> {
           fontSize: 24,
         ),
         actions: [
+          IconButton(
+            icon: Icon(Icons.map_outlined),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (context) => MapPage()),
+              );
+            },
+          ),
           IconButton(
             icon: Icon(Icons.lightbulb_outline),
             onPressed: () {

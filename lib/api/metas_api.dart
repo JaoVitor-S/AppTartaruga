@@ -14,7 +14,6 @@ class MetasApi {
     List<Meta> listaMetas = [];
 
     for (var json in response.data) {
-    //percorre toda a lista de metas no formato json
 
       Meta meta = Meta.fromJson(json);
       //transforma o json em um objeto (meta)
