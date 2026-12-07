@@ -3,7 +3,7 @@ import 'package:dio/dio.dart';
 
 class MetasApi {
   final dio = Dio();
-  final baseUrl = 'https://my-json-server.typicode.com/euDavi01/fake-api-davi';
+  final baseUrl = 'https://fake-db-pi.vercel.app/dbfake/euDavi01/fake-api-davi';
   //esse é só o endereço base, ainda falta dizer o recurso que vai ser utilizado
 
   Future<List<Meta>> listarMetas() async {

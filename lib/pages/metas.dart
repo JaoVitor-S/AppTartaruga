@@ -1,8 +1,11 @@
+import 'package:assistentemovel/provider/meta_provider.dart';
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import 'dicas.dart';
 import '../api/metas_api.dart';
 import '../domain/meta.dart';
 import 'map_page.dart';
+import 'metas_concluidas.dart';
 
 class Metas extends StatefulWidget {
   @override
@@ -32,6 +35,14 @@ class _MetasState extends State<Metas> {
           fontSize: 24,
         ),
         actions: [
+          IconButton(
+            icon: Icon(Icons.check_circle_outline),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(builder: (context) => MetasConcluidas()),
+              );
+            },
+          ),
           IconButton(
             icon: Icon(Icons.map_outlined),
             onPressed: () {
@@ -99,6 +110,9 @@ class _MetasState extends State<Metas> {
   }
 
   buildListView(List<Meta> listaMetas) {
+    // Observando o Provider para atualizar as estrelas
+    MetaProvider provider = context.watch<MetaProvider>();
+
     return ListView.builder(
       //constroi a lista com base nos dados buscados
       itemCount: listaMetas.length,
@@ -114,7 +128,15 @@ class _MetasState extends State<Metas> {
           trailing: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Icon(Icons.check),
+              IconButton(
+                onPressed: () {
+                  context.read<MetaProvider>().addConcluida(meta);
+                },
+                icon: Icon(
+                  Icons.check,
+                  color: provider.isConcluida(meta) ? Colors.green : Colors.grey,
+                ),
+              ),
               SizedBox(width: 12),
               Icon(Icons.edit),
               SizedBox(width: 12),
