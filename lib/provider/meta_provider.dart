@@ -7,8 +7,7 @@ class MetaProvider extends ChangeNotifier {
   List<Meta> get concluidas => _concluidas;
 
   addConcluida(Meta meta) {
-    // Se a meta nao estiver na lista
-    // Posso adicionar a meta
+
     if (!isConcluida(meta)) {
       _concluidas.add(meta);
     } else {
@@ -17,6 +16,9 @@ class MetaProvider extends ChangeNotifier {
 
     notifyListeners();
   }
+  //caso a meta nao esteja na lista, da pra adicionar
+
+
 
   removeConcluida(Meta meta) {
     for (int i = 0; i < _concluidas.length; i++) {
@@ -26,9 +28,12 @@ class MetaProvider extends ChangeNotifier {
       }
     }
   }
+  //procura a meta pelo id e apaga
+
+
 
   bool isConcluida(Meta meta) {
-    // Procurando a meta na lista
+
     for (var m in _concluidas) {
       if (m.id == meta.id) {
         return true;
@@ -36,5 +41,6 @@ class MetaProvider extends ChangeNotifier {
     }
 
     return false;
-  }
+  } //procura a meta na lista
+//usado pra saber se o icone deve estar marcado como concluido ou nao
 }

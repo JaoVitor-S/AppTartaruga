@@ -13,7 +13,8 @@ class MetasConcluidas extends StatefulWidget {
 class _MetasConcluidasState extends State<MetasConcluidas> {
   @override
   Widget build(BuildContext context) {
-    // Lendo as metas concluidas guardadas no Provider
+    // lê a metas concluidas guardadas no provider
+
     List<Meta> listaMetas = context.watch<MetaProvider>().concluidas;
 
     return Scaffold(

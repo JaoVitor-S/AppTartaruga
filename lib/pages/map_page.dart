@@ -12,18 +12,27 @@ class MapPage extends StatefulWidget {
 }
 
 class MapSampleState extends State<MapPage> {
+
   final Completer<GoogleMapController> _controller = Completer<GoogleMapController>();
+  //controle remoto do mapa, e o completer guarda esse controle pra quando carregar o mapa
 
   late Future<Set<Marker>> futureMarkers;
 
-  // Localizacoes
+  // localizacao
+
   late LatLng myLocation;
+  //a posicao do usuario
+
   LatLng ifalLocation = LatLng(-9.745411162105748, -36.631326404465156);
+  //posicao fixa do ifal com latitude e longitude
+
 
   @override
   void initState() {
     super.initState();
     futureMarkers = carregarMarcadores();
+    //roda uma vez quando a tela abre e ja busca a localização e os marcadores
+    //marcadores --> tanto a localização fixa quanto a do usuario
   }
 
   @override
@@ -35,6 +44,9 @@ class MapSampleState extends State<MapPage> {
         centerTitle: true,
         titleTextStyle: TextStyle(fontSize: 24),
       ),
+
+      //parte que foi mudada
+
       body: FutureBuilder(
         future: futureMarkers,
         builder: (context, snapshot) {
@@ -42,6 +54,8 @@ class MapSampleState extends State<MapPage> {
             return GoogleMap(
               markers: snapshot.requireData,
               mapType: MapType.normal,
+              //escolhe o visual padrao do mapa (com ruas)
+
               initialCameraPosition: CameraPosition(target: myLocation, zoom: 14),
               onMapCreated: (GoogleMapController controller) {
                 _controller.complete(controller);
@@ -65,21 +79,25 @@ class MapSampleState extends State<MapPage> {
   }
 
   Future<Set<Marker>> carregarMarcadores() async {
-    // Obter localizacao atual do usuario
-    Position myLocationPosition = await getCurrentPosition();
 
+    Position myLocationPosition = await getCurrentPosition();
+    // conseguir a localizacao do usuario
     myLocation = LatLng(myLocationPosition.latitude, myLocationPosition.longitude);
 
-    // Calcular a distancia entre dois pontos
+
     double distance = Geolocator.distanceBetween(
+
       myLocation.latitude,
       myLocation.longitude,
       ifalLocation.latitude,
       ifalLocation.longitude,
-    );
 
-    // Converter p/ km
+    );
+    // calculo da distancia
+
     double distanceInKm = distance / 1000;
+    // conversão pra quilometro
+
 
     Set<Marker> markes = {
       Marker(
@@ -104,30 +122,34 @@ class MapSampleState extends State<MapPage> {
     bool serviceEnabled;
     LocationPermission permission;
 
-    // Verificar se o GPS está ativo
+
     serviceEnabled = await Geolocator.isLocationServiceEnabled();
     if (!serviceEnabled) {
       return Future.error('Location services are disabled.');
     }
+    //verifica se o gps do celular está ligado
 
-    // Verficar se permissao de acessar os dados de Localizacao
+
     permission = await Geolocator.checkPermission();
     if (permission == LocationPermission.denied) {
-      // Solicitar a permissao de acesso aos dados de Localizacao
       permission = await Geolocator.requestPermission();
       if (permission == LocationPermission.denied) {
         return Future.error('Location permissions are denied');
       }
     }
+    //caso o gps nao esteja ativo, aqui ele pede a permissao para ativar
+
 
     if (permission == LocationPermission.deniedForever) {
       return Future.error(
         'Location permissions are permanently denied, we cannot request permissions.',
       );
     }
+    //aqui ele da erro caso o usuario nao ativar
 
-    // Retornar a posicao atual do usuario
+
     return await Geolocator.getCurrentPosition();
+    //se estiver tudo certo, vai pegar a latitude e a longitude atual do usuario
   }
 
   Future<void> _goToIfal() async {
@@ -135,5 +157,6 @@ class MapSampleState extends State<MapPage> {
     await controller.animateCamera(
       CameraUpdate.newCameraPosition(CameraPosition(target: ifalLocation, zoom: 16)),
     );
+    //quando clicar, ele move levemente a camera até o ifal e distancia ela
   }
 }
