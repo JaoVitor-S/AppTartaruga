@@ -30,11 +30,17 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-
-  sqflite: ^2.0.0+4
-  path: ^1.8.0
-  dio: ^5.4.3+1
   cupertino_icons: ^1.0.8
+  google_fonts: ^8.0.2
+  font_awesome_flutter:
+  sqflite:
+  path:
+  shared_preferences:
+  dio:
+  google_maps_flutter:
+  geocoding:
+  geolocator:
+  provider:
 
 dev_dependencies:
   flutter_test:

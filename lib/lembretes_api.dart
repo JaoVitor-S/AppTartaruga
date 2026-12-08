@@ -3,7 +3,7 @@ import 'lembrete.dart';
 
 class LembretesApi {
   final dio = Dio();
-  final baseUrl = 'https://my-json-server.typicode.com/wevertonn47/fakeapi';
+  final baseUrl = 'https://fake-db-pi.vercel.app/dbfake/wevertonn47/fakeapi';
 
   Future<List<Lembrete>> listarLembretes() async {
     final response = await dio.get('$baseUrl/lembretes');
