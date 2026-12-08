@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'lembrete_provider.dart';
 import 'lembrete.dart';
 
 class EditLembretes extends StatelessWidget {
@@ -36,6 +38,21 @@ class EditLembretes extends StatelessWidget {
             const SizedBox(height: 20),
             ElevatedButton(
               onPressed: () {
+                if (tituloController.text.trim().isEmpty) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text("Informe o título.")),
+                  );
+                  return;
+                }
+                context.read<LembreteProvider>().atualizar(
+                  lembrete,
+                  Lembrete(
+                    id: lembrete.id,
+                    titulo: tituloController.text.trim(),
+                    horario: horarioController.text.trim(),
+                    data: dataController.text.trim(),
+                  ),
+                );
                 Navigator.pop(context);
               },
               child: const Text("Salvar Alterações"),

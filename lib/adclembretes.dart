@@ -1,4 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'lembrete_provider.dart';
+import 'lembrete.dart';
 
 class AdcLembretes extends StatelessWidget {
   final tituloController = TextEditingController();
@@ -30,6 +33,20 @@ class AdcLembretes extends StatelessWidget {
             const SizedBox(height: 20),
             ElevatedButton(
               onPressed: () {
+                if (tituloController.text.trim().isEmpty) {
+                  ScaffoldMessenger.of(context).showSnackBar(
+                    const SnackBar(content: Text("Informe o título.")),
+                  );
+                  return;
+                }
+                // Registro no Provider
+                context.read<LembreteProvider>().adicionar(
+                  Lembrete(
+                    titulo: tituloController.text.trim(),
+                    horario: horarioController.text.trim(),
+                    data: dataController.text.trim(),
+                  ),
+                );
                 Navigator.pop(context);
               },
               child: const Text("Salvar"),

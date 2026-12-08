@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'lembrete.dart';
-import 'lembrete_dao.dart';
+import 'package:provider/provider.dart';
+import 'lembrete_provider.dart';
+import 'mapa_page.dart';
 import 'editlembretes.dart';
 import 'adclembretes.dart';
 import 'quote.dart';
 import 'quote_api.dart';
-import 'lembretes_api.dart';
 
 class Lembretes extends StatefulWidget {
   const Lembretes({super.key});
@@ -15,23 +15,19 @@ class Lembretes extends StatefulWidget {
 }
 
 class _LembretesState extends State<Lembretes> {
-  List<Lembrete> listaLembretes = [];
   late Future<Quote> futureFrase;
 
   @override
   void initState() {
     super.initState();
-    loadData();
     futureFrase = QuoteApi().buscarFraseMotivacional();
-  }
-  //carregar dados da fakeapi
-  loadData() async {
-    listaLembretes = await LembretesApi().listarLembretes();
-    setState(() {});
   }
 
   @override
   Widget build(BuildContext context) {
+    // Leitura do Provider: a tela é reconstruída quando a lista muda
+    final listaLembretes = context.watch<LembreteProvider>().lembretes;
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: const Color(0xFF0D47A1),
@@ -40,6 +36,18 @@ class _LembretesState extends State<Lembretes> {
           style: TextStyle(color: Colors.white),
         ),
         centerTitle: true,
+        actions: [
+          IconButton(
+            icon: const Icon(Icons.map, color: Colors.white),
+            tooltip: 'Mapa',
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const MapaPage()),
+              );
+            },
+          ),
+        ],
       ),
       body: Padding(
         padding: const EdgeInsets.all(16),
@@ -143,17 +151,16 @@ class _LembretesState extends State<Lembretes> {
                               Navigator.push(
                                 context,
                                 MaterialPageRoute(
-                                  builder: (_) => EditLembretes(lembrete: lembrete),
+                                  builder: (_) =>
+                                      EditLembretes(lembrete: lembrete),
                                 ),
-                              ).then((_) => loadData());
+                              );
                             },
                           ),
                           IconButton(
                             icon: const Icon(Icons.delete, color: Colors.red),
                             onPressed: () {
-                              setState(() {
-                                listaLembretes.removeAt(i);
-                              });
+                              context.read<LembreteProvider>().remover(lembrete);
                             },
                           ),
                         ],
@@ -171,7 +178,7 @@ class _LembretesState extends State<Lembretes> {
           Navigator.push(
             context,
             MaterialPageRoute(builder: (_) => AdcLembretes()),
-          ).then((_) => loadData());
+          );
         },
         child: const Icon(Icons.add),
       ),

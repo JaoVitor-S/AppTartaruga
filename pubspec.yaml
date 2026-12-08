@@ -38,7 +38,7 @@ dependencies:
   shared_preferences:
   dio:
   google_maps_flutter:
-  geocoding:
+  geocoding: ^4.0.0
   geolocator:
   provider:
 
