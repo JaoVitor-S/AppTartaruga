@@ -57,6 +57,8 @@ class MapSampleState extends State<MapPage> {
               //escolhe o visual padrao do mapa (com ruas)
 
               initialCameraPosition: CameraPosition(target: myLocation, zoom: 14),
+              //inicia com a localizaçao do usuario
+
               onMapCreated: (GoogleMapController controller) {
                 _controller.complete(controller);
               },
