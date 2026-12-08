@@ -17,6 +17,7 @@ class _MetasConcluidasState extends State<MetasConcluidas> {
 
     List<Meta> listaMetas = context.watch<MetaProvider>().concluidas;
 
+
     return Scaffold(
       appBar: AppBar(
         backgroundColor: Colors.indigo[900],

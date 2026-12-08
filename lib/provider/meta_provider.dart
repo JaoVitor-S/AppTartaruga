@@ -17,6 +17,7 @@ class MetaProvider extends ChangeNotifier {
     notifyListeners();
   }
   //caso a meta nao esteja na lista, da pra adicionar
+  //e se ja estiver, ele remove da lista
 
 
 
