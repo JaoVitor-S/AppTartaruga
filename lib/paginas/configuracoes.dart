@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import 'package:assistentemovel/providers/destino_provider.dart';
 
 class Configuracoes extends StatefulWidget {
   const Configuracoes({super.key});
@@ -109,6 +111,28 @@ class _ConfiguracoesState extends State<Configuracoes> {
                 }
               },
             ),
+          ),
+          const Divider(height: 32),
+          const Text('Localização', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+          const SizedBox(height: 12),
+          Consumer<DestinoProvider>(
+            builder: (context, destino, _) {
+              return ListTile(
+                leading: const Icon(Icons.place, color: azul),
+                title: const Text('Último destino consultado'),
+                subtitle: Text(
+                  destino.temDestino
+                      ? '${destino.nome} — ${destino.distanciaKm!.toStringAsFixed(1)} km'
+                      : 'Nenhum destino consultado ainda',
+                ),
+                trailing: destino.temDestino
+                    ? IconButton(
+                  icon: const Icon(Icons.clear, color: azul),
+                  onPressed: () => context.read<DestinoProvider>().limpar(),
+                )
+                    : null,
+              );
+            },
           ),
           const SizedBox(height: 24),
         ],

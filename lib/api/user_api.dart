@@ -5,7 +5,7 @@ class UserApi {
   final dio = Dio();
 
   static const String _url =
-      'https://my-json-server.typicode.com/JaoVitor-S/API_fake/users';
+      'https://fake-db-pi.vercel.app/dbfake/@W-QC-vH2ArS3/JaoVitor-S/API_Fake';
 
   Future<bool> login(String username, String password) async {
     try {

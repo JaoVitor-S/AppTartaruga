@@ -6,6 +6,7 @@ import 'package:assistentemovel/dominios/user.dart';
 import 'package:assistentemovel/db/shared_prefs.dart';
 import 'configuracoes.dart';
 import 'login_page.dart';
+import 'mapa_page.dart';
 
 class Perfil extends StatefulWidget {
   const Perfil({super.key});
@@ -223,6 +224,30 @@ class _PerfilState extends State<Perfil> {
                     minHeight: 10,
                     backgroundColor: Colors.grey.shade300,
                     valueColor: const AlwaysStoppedAnimation<Color>(azul),
+                  ),
+                ),
+                const SizedBox(height: 24),
+                SizedBox(
+                  width: double.infinity,
+                  child: ElevatedButton.icon(
+                    style: ElevatedButton.styleFrom(
+                      backgroundColor: azul,
+                      padding: const EdgeInsets.symmetric(vertical: 14),
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(8),
+                      ),
+                    ),
+                    icon: const Icon(Icons.map, color: Colors.white),
+                    label: const Text(
+                      'Ver mapa e distância',
+                      style: TextStyle(color: Colors.white, fontWeight: FontWeight.w600),
+                    ),
+                    onPressed: () {
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(builder: (context) => const MapaPage()),
+                      );
+                    },
                   ),
                 ),
               ],
