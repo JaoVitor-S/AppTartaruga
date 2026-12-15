@@ -1,56 +1,46 @@
+import 'dart:convert';
 import 'package:dio/dio.dart';
 import 'package:assistentemovel/dominios/user.dart';
 
 class UserApi {
   final dio = Dio();
 
+  // Cole aqui o "Server" copiado do dbfake + a rota (ex.: .../users)
   static const String _url =
-      'https://fake-db-pi.vercel.app/dbfake/@W-QC-vH2ArS3/JaoVitor-S/API_Fake';
+      'https://fake-db-pi.vercel.app/dbfake/@WBE8QB10vzn4/JaoVitor-S/API_fake/users';
+
+  // baixa a lista de usuarios e mostra no console o que a API respondeu
+  Future<List<User>> _baixarUsuarios() async {
+    final response = await dio.get(_url);
+    print('API status: ${response.statusCode}');
+    print('API resposta: ${response.data}');
+
+    dynamic dados = response.data;
+    if (dados is String) dados = jsonDecode(dados);
+    if (dados is! List) {
+      throw Exception('A rota não devolveu uma lista. Confira o nome da rota.');
+    }
+
+    return dados
+        .map<User>((j) => User.fromJson(Map<String, dynamic>.from(j)))
+        .toList();
+  }
 
   Future<bool> login(String username, String password) async {
     try {
-      //vai buscar os usuarios no link da API
-      final response = await dio.get(_url);
-
-      if (response.statusCode == 200) {
-        List<User> listaUsuarios = [];
-
-        //percorre o JSON
-        for (var json in response.data) {
-          User user = User.fromJson(json);
-          listaUsuarios.add(user);
-        }
-
-        //comparaçao
-        for (User u in listaUsuarios) {
-          if (u.username == username && u.password == password) {
-            return true; //achou e a senha esta certa
-          }
-        }
-      }
-      return false; //nao achou ou senha errada
+      final usuarios = await _baixarUsuarios();
+      return usuarios.any(
+            (u) => u.username == username && u.password == password,
+      );
     } catch (e) {
       print('erro na API: $e');
       return false;
     }
   }
 
-  //busca os usuarios cadastrados na API Fake para exibir na tela com FutureBuilder
   Future<List<User>> buscarUsuarios() async {
     try {
-      final response = await dio.get(_url);
-
-      if (response.statusCode == 200) {
-        List<User> listaUsuarios = [];
-
-        for (var json in response.data) {
-          User user = User.fromJson(json);
-          listaUsuarios.add(user);
-        }
-
-        return listaUsuarios;
-      }
-      throw Exception('nao foi possível carregar os usuarios da API Fake');
+      return await _baixarUsuarios();
     } catch (e) {
       throw Exception('erro ao carregar usuarios da API Fake: $e');
     }
