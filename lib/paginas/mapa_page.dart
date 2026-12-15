@@ -49,7 +49,7 @@ class _MapaPageState extends State<MapaPage> {
     if (posicao != null) calcular();
   }
 
-  // verifica GPS, pede permissão e pega a localização atual
+  //verifica GPS, pede permissão e pega a localização atual
   Future<Position> obterPosicao() async {
     bool servicoAtivo = await Geolocator.isLocationServiceEnabled();
     if (!servicoAtivo) {
@@ -73,7 +73,7 @@ class _MapaPageState extends State<MapaPage> {
     );
   }
 
-  // converte o endereço em coordenadas, calcula a distância e registra no Provider
+  //converte o endereço em coordenadas, calcula a distância e registra no Provider
   Future<void> calcular() async {
     final endereco = enderecoController.text.trim();
     if (endereco.isEmpty || posicao == null) return;
@@ -98,7 +98,7 @@ class _MapaPageState extends State<MapaPage> {
         distanciaKm = km;
       });
 
-      // REGISTRA no Provider (a tela de Configurações vai LER)
+      //registra no provider
       context.read<DestinoProvider>().registrar(endereco, km);
 
       await mostrarOsDoisPontos(ponto);

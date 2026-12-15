@@ -8,7 +8,7 @@ class DestinoProvider extends ChangeNotifier {
   double? get distanciaKm => _distanciaKm;
   bool get temDestino => _nome != null;
 
-  // chamado na tela do mapa (REGISTRA o valor)
+  //chamado na tela do mapa
   void registrar(String nome, double distanciaKm) {
     _nome = nome;
     _distanciaKm = distanciaKm;
